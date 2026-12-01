@@ -1,12 +1,280 @@
 [
   {
-    "policy_text": "Students can borrow a laptop from the library for one quarter. Laptops must be returned by June 12, 2027. A $5 fee is charged for each day a laptop is late.",
+    "policy_text": "Apply for summer housing by June 12, 2027. The application fee is $25.",
     "deadlines": [
       "June 12, 2027"
     ],
     "fees": [
+      "$25"
+    ],
+    "note": "Simple deadline and fee; fictional practice policy"
+  },
+  {
+    "policy_text": "Submit the graduate application by January 15, 2027. A $50 application fee is required.",
+    "deadlines": [
+      "January 15, 2027"
+    ],
+    "fees": [
+      "$50"
+    ],
+    "note": "Simple application policy; fictional practice policy"
+  },
+  {
+    "policy_text": "Winter tuition must be paid by January 22, 2027.",
+    "deadlines": [
+      "January 22, 2027"
+    ],
+    "fees": [],
+    "note": "Deadline without fee; fictional practice policy"
+  },
+  {
+    "policy_text": "An official copy of your transcript costs $13.",
+    "deadlines": [],
+    "fees": [
+      "$13"
+    ],
+    "note": "Fee without date; fictional practice policy"
+  },
+  {
+    "policy_text": "You can reset your UW NetID password in Identity.UW.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Neither a fee nor a date; fictional practice policy"
+  },
+  {
+    "policy_text": "A travel signature on your I-20 is needed to re-enter the United States.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Required document; no date or fee; fictional practice policy"
+  },
+  {
+    "policy_text": "Course registration opens on December 10, 2026 and closes on January 4, 2027.",
+    "deadlines": [
+      "December 10, 2026",
+      "January 4, 2027"
+    ],
+    "fees": [],
+    "note": "Opening and closing dates; fictional practice policy"
+  },
+  {
+    "policy_text": "The late drop period begins January 19, 2027 and ends March 12, 2027. The fee is $20.",
+    "deadlines": [
+      "January 19, 2027",
+      "March 12, 2027"
+    ],
+    "fees": [
+      "$20"
+    ],
+    "note": "Two dates and a fee; fictional practice policy"
+  },
+  {
+    "policy_text": "Housing applicants pay a $500 prepayment followed by a $15 processing charge.",
+    "deadlines": [],
+    "fees": [
+      "$500",
+      "$15"
+    ],
+    "note": "Two different dollar amounts; fictional practice policy"
+  },
+  {
+    "policy_text": "There is no application fee, and the deadline is February 1, 2027.",
+    "deadlines": [
+      "February 1, 2027"
+    ],
+    "fees": [],
+    "note": "Do not invent an amount from 'no fee'; fictional practice policy"
+  },
+  {
+    "policy_text": "The tuition payment date is January 22, 2027, but no amount is stated.",
+    "deadlines": [
+      "January 22, 2027"
+    ],
+    "fees": [],
+    "note": "No numeric tuition cost; fictional practice policy"
+  },
+  {
+    "policy_text": "Submit FAFSA by February 1, 2027. It becomes available October 1, 2026.",
+    "deadlines": [
+      "February 1, 2027",
+      "October 1, 2026"
+    ],
+    "fees": [],
+    "note": "Priority date versus availability date; fictional practice policy"
+  },
+  {
+    "policy_text": "The application window is November 1, 2026 to November 15, 2026. Cancellation costs $350.",
+    "deadlines": [
+      "November 1, 2026",
+      "November 15, 2026"
+    ],
+    "fees": [
+      "$350"
+    ],
+    "note": "Date range; fictional practice policy"
+  },
+  {
+    "policy_text": "From November 16, 2026 to November 30, 2026 the housing cancellation charge is $500.",
+    "deadlines": [
+      "November 16, 2026",
+      "November 30, 2026"
+    ],
+    "fees": [
+      "$500"
+    ],
+    "note": "Date range with fee; fictional practice policy"
+  },
+  {
+    "policy_text": "From December 1, 2026 to January 2, 2027, the charge is $500 plus $15 per day.",
+    "deadlines": [
+      "December 1, 2026",
+      "January 2, 2027"
+    ],
+    "fees": [
+      "$500",
+      "$15"
+    ],
+    "note": "Date range with two charges; fictional practice policy"
+  },
+  {
+    "policy_text": "An optional workshop costs $0 and registration closes March 3, 2027.",
+    "deadlines": [
+      "March 3, 2027"
+    ],
+    "fees": [
+      "$0"
+    ],
+    "note": "Zero-dollar amount; fictional practice policy"
+  },
+  {
+    "policy_text": "The lab replacement charge is $2.50 and the deadline is May 21, 2027.",
+    "deadlines": [
+      "May 21, 2027"
+    ],
+    "fees": [
+      "$2.50"
+    ],
+    "note": "Decimal monetary amount; fictional practice policy"
+  },
+  {
+    "policy_text": "The housing deposit is $1,250, due August 9, 2027.",
+    "deadlines": [
+      "August 9, 2027"
+    ],
+    "fees": [
+      "$1,250"
+    ],
+    "note": "Amount with comma; fictional practice policy"
+  },
+  {
+    "policy_text": "For 2027-2028 aid, file by February 1, 2027. Apply using FAFSA.",
+    "deadlines": [
+      "February 1, 2027"
+    ],
+    "fees": [],
+    "note": "Academic year is not a specific date; fictional practice policy"
+  },
+  {
+    "policy_text": "For help, call (206) 221-5000, option 1. No fees apply.",
+    "deadlines": [],
+    "fees": [],
+    "note": "Phone number is not a dollar amount; fictional practice policy"
+  },
+  {
+    "policy_text": "The library loan period is 30 days. Items must be returned by June 12, 2027.",
+    "deadlines": [
+      "June 12, 2027"
+    ],
+    "fees": [],
+    "note": "Duration must not become deadline; fictional practice policy"
+  },
+  {
+    "policy_text": "Students should supply an I-20 and DS-2019 for verification by July 7, 2027.",
+    "deadlines": [
+      "July 7, 2027"
+    ],
+    "fees": [],
+    "note": "Two document identifiers; fictional practice policy"
+  },
+  {
+    "policy_text": "An overdue laptop incurs a $5 charge for each day after April 14, 2027.",
+    "deadlines": [
+      "April 14, 2027"
+    ],
+    "fees": [
       "$5"
     ],
-    "note": "Sample case with a made-up policy: change it or replace it with your own."
+    "note": "Daily fee; fictional practice policy"
+  },
+  {
+    "policy_text": "The registration adjustment fee is $20. A separate $20 late drop fee also applies after March 12, 2027.",
+    "deadlines": [
+      "March 12, 2027"
+    ],
+    "fees": [
+      "$20"
+    ],
+    "note": "Repeated identical monetary amount; fictional practice policy"
+  },
+  {
+    "policy_text": "Submit the signed agreement by September 30, 2027; housing rent is $950 per month.",
+    "deadlines": [
+      "September 30, 2027"
+    ],
+    "fees": [
+      "$950"
+    ],
+    "note": "Monthly rent; fictional practice policy"
+  },
+  {
+    "policy_text": "The portal opens April 1, 2027. Submit your passport by April 16, 2027.",
+    "deadlines": [
+      "April 1, 2027",
+      "April 16, 2027"
+    ],
+    "fees": [],
+    "note": "Two dates with different roles; fictional practice policy"
+  },
+  {
+    "policy_text": "The scholarship deadline is February 28, 2027. A late submission fee of $35 applies starting March 1, 2027.",
+    "deadlines": [
+      "February 28, 2027",
+      "March 1, 2027"
+    ],
+    "fees": [
+      "$35"
+    ],
+    "note": "Deadline and late fee start; fictional practice policy"
+  },
+  {
+    "policy_text": "Students should upload the medical authorization form. A $75 charge applies if submitted after January 8, 2027.",
+    "deadlines": [
+      "January 8, 2027"
+    ],
+    "fees": [
+      "$75"
+    ],
+    "note": "Required form and conditional fee; fictional practice policy"
+  },
+  {
+    "policy_text": "The transcript fee is $13, while expedited shipping costs $22. The request closes May 5, 2027.",
+    "deadlines": [
+      "May 5, 2027"
+    ],
+    "fees": [
+      "$13",
+      "$22"
+    ],
+    "note": "Multiple fee types; fictional practice policy"
+  },
+  {
+    "policy_text": "On October 5, 2027 students must turn in the housing form. A $40 charge is waived if payment arrives by October 1, 2027.",
+    "deadlines": [
+      "October 5, 2027",
+      "October 1, 2027"
+    ],
+    "fees": [
+      "$40"
+    ],
+    "note": "Hard case: waived charge still explicitly mentioned; fictional practice policy"
   }
 ]
