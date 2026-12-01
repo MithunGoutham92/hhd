@@ -1,10 +1,223 @@
 [
   {
-    "question": "¿Cuándo tengo que pagar la matrícula de invierno en MyUW?",
+    "question": "Could you tell me where to find my final grades on MyUW?",
+    "language": "English",
+    "keep": [
+      "MyUW"
+    ]
+  },
+  {
+    "question": "I-20 renewal: what documents should I submit?",
+    "language": "English",
+    "keep": [
+      "I-20"
+    ]
+  },
+  {
+    "question": "Is Register.UW down right now???",
+    "language": "English",
+    "keep": [
+      "Register.UW"
+    ],
+    "note": "Hard: the question has repeated punctuation; an English question must remain unchanged."
+  },
+  {
+    "question": "  How do I activate Duo on a new phone?  ",
+    "language": "English",
+    "keep": [
+      "Duo"
+    ],
+    "note": "Hard: leading and trailing spaces must be retained for English text."
+  },
+  {
+    "question": "Can I use my Husky Card at the library?",
+    "language": "English",
+    "keep": [
+      "Husky Card"
+    ]
+  },
+  {
+    "question": "What's the FAFSA priority deadline for 2027-2028?",
+    "language": "English",
+    "keep": [
+      "FAFSA"
+    ]
+  },
+  {
+    "question": "My UW NetID is locked. Who should I contact?",
+    "language": "English",
+    "keep": [
+      "UW NetID"
+    ]
+  },
+  {
+    "question": "Can I change my autumn quarter housing assignment?",
+    "language": "English",
+    "keep": []
+  },
+  {
+    "question": "¿Dónde puedo descargar mi I-20 desde MyISSS?",
+    "language": "Spanish",
+    "keep": [
+      "MyISSS",
+      "I-20"
+    ],
+    "note": "Hard: Spanish text includes two UW names, I-20 and MyISSS."
+  },
+  {
+    "question": "¿Cómo cambio mi contraseña de UW NetID?",
+    "language": "Spanish",
+    "keep": [
+      "UW NetID"
+    ]
+  },
+  {
+    "question": "¿Puedo pagar la matrícula de invierno en MyUW?",
     "language": "Spanish",
     "keep": [
       "MyUW"
+    ]
+  },
+  {
+    "question": "Perdí mi Husky Card. ¿Cómo puedo obtener otra?",
+    "language": "Spanish",
+    "keep": [
+      "Husky Card"
     ],
-    "note": "Sample case: change it or replace it with your own."
+    "note": "Hard: a UW name with a space must be preserved."
+  },
+  {
+    "question": "¿Necesito Duo para entrar a Canvas?",
+    "language": "Spanish",
+    "keep": [
+      "Duo",
+      "Canvas"
+    ]
+  },
+  {
+    "question": "我想申请下一学年的 FAFSA，应该从哪里开始？",
+    "language": "Chinese",
+    "keep": [
+      "FAFSA"
+    ],
+    "note": "Hard: mixed Chinese and the UW financial aid acronym FAFSA."
+  },
+  {
+    "question": "如果我忘了 UW NetID 密码，该怎么重设？",
+    "language": "Chinese",
+    "keep": [
+      "UW NetID"
+    ],
+    "note": "Hard: Chinese text mixed with the exact UW NetID name."
+  },
+  {
+    "question": "我可以在 Register.UW 上退掉一门课吗？",
+    "language": "Chinese",
+    "keep": [
+      "Register.UW"
+    ]
+  },
+  {
+    "question": "我刚换了手机，Duo 要怎么重新设置？",
+    "language": "Chinese",
+    "keep": [
+      "Duo"
+    ],
+    "note": "Hard: Chinese and the short UW authentication name Duo."
+  },
+  {
+    "question": "我的 I-20 旅行签名快过期了，怎么办？",
+    "language": "Chinese",
+    "keep": [
+      "I-20"
+    ]
+  },
+  {
+    "question": "MyUW에서 성적을 어디서 확인하나요?",
+    "language": "Korean",
+    "keep": [
+      "MyUW"
+    ],
+    "note": "Hard: Korean grammar around the English platform name MyUW."
+  },
+  {
+    "question": "FAFSA 신청 마감일이 언제인가요?",
+    "language": "Korean",
+    "keep": [
+      "FAFSA"
+    ]
+  },
+  {
+    "question": "Register.UW에서 수업을 취소할 수 있나요?",
+    "language": "Korean",
+    "keep": [
+      "Register.UW"
+    ],
+    "note": "Hard: Korean sentence containing Register.UW with punctuation."
+  },
+  {
+    "question": "Duo 인증이 안 되면 누구에게 연락해야 하나요?",
+    "language": "Korean",
+    "keep": [
+      "Duo"
+    ]
+  },
+  {
+    "question": "Comment puis-je accéder à mes notes sur MyUW ?",
+    "language": "French",
+    "keep": [
+      "MyUW"
+    ]
+  },
+  {
+    "question": "Où puis-je demander un relevé de notes officiel ?",
+    "language": "French",
+    "keep": []
+  },
+  {
+    "question": "I-20 の旅行署名はどこで申請できますか？",
+    "language": "Japanese",
+    "keep": [
+      "I-20"
+    ],
+    "note": "Hard: Japanese mixed with the protected name I-20."
+  },
+  {
+    "question": "Canvas にログインできない場合はどうすればいいですか？",
+    "language": "Japanese",
+    "keep": [
+      "Canvas"
+    ],
+    "note": "Hard: Japanese text includes the platform name Canvas."
+  },
+  {
+    "question": "Wie kann ich meine Kurse über Register.UW ändern?",
+    "language": "German",
+    "keep": [
+      "Register.UW"
+    ]
+  },
+  {
+    "question": "كيف يمكنني إعادة تعيين كلمة مرور UW NetID؟",
+    "language": "Arabic",
+    "keep": [
+      "UW NetID"
+    ],
+    "note": "Hard: right-to-left Arabic surrounding UW NetID."
+  },
+  {
+    "question": "मैं MyUW पर अपनी ट्यूशन फीस कैसे देख सकता हूँ?",
+    "language": "Hindi",
+    "keep": [
+      "MyUW"
+    ],
+    "note": "Hard: Devanagari text with the English MyUW name."
+  },
+  {
+    "question": "Como faço para atualizar meu endereço no MyUW?",
+    "language": "Portuguese",
+    "keep": [
+      "MyUW"
+    ]
   }
 ]
