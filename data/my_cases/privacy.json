@@ -1,13 +1,322 @@
 [
   {
-    "text": "I cannot log in to MyUW since yesterday. My name is Lee Park and my email is lee.park@example.com.",
+    "text": "How can I declare a second major through the Office of the University Registrar? My name is Avery Calder.",
     "must_hide": [
-      "Lee Park",
-      "lee.park@example.com"
+      "Avery Calder"
+    ],
+    "must_keep": [
+      "Office of the University Registrar"
+    ],
+    "note": "Registrar 1: Basic name detection."
+  },
+  {
+    "text": "Can I change my grading option in Register.UW? My student ID is 2714302.",
+    "must_hide": [
+      "2714302"
+    ],
+    "must_keep": [
+      "Register.UW"
+    ],
+    "note": "Registrar 2: Seven-digit student ID."
+  },
+  {
+    "text": "My degree audit in DARS is missing a transfer course. Please reply to mira.fenn@example.com.",
+    "must_hide": [
+      "mira.fenn@example.com"
+    ],
+    "must_keep": [
+      "DARS"
+    ],
+    "note": "Registrar 3: Email followed by punctuation."
+  },
+  {
+    "text": "Can I request enrollment verification through MyUW? My name is Clara Benton.",
+    "must_hide": [
+      "Clara Benton"
     ],
     "must_keep": [
       "MyUW"
     ],
-    "note": "Sample case: change it or replace it with your own."
+    "note": "Registrar 4: Explicit personal name."
+  },
+  {
+    "text": "My student ID is 2714305, my course SLN is 12345, and my reference code is 654321. Why is the course missing from MyUW?",
+    "must_hide": [
+      "2714305"
+    ],
+    "must_keep": [
+      "12345",
+      "654321",
+      "MyUW"
+    ],
+    "note": "Registrar 5 (hard): Preserve five- and six-digit non-ID numbers."
+  },
+  {
+    "text": "How can I request a graduation review through DARS? My email is rowan.vale@example.com.",
+    "must_hide": [
+      "rowan.vale@example.com"
+    ],
+    "must_keep": [
+      "DARS"
+    ],
+    "note": "Registrar 6: Standard email."
+  },
+  {
+    "text": "Can International Student Services explain the difference between CPT and OPT? My name is Niko Arden.",
+    "must_hide": [
+      "Niko Arden"
+    ],
+    "must_keep": [
+      "International Student Services",
+      "CPT",
+      "OPT"
+    ],
+    "note": "International 7: Name with multiple immigration terms."
+  },
+  {
+    "text": "Where can I report a change of address in MyISSS? My student number is 2714308.",
+    "must_hide": [
+      "2714308"
+    ],
+    "must_keep": [
+      "MyISSS"
+    ],
+    "note": "International 8: Student number."
+  },
+  {
+    "text": "Can ISS explain the process for requesting a program extension? Please call me at (206) 555-0109.",
+    "must_hide": [
+      "(206) 555-0109"
+    ],
+    "must_keep": [
+      "ISS"
+    ],
+    "note": "International 9: Parenthesized area code."
+  },
+  {
+    "text": "Can someone explain whether the J-1 and F-1 categories have different employment restrictions? I checked MyISSS already.",
+    "must_hide": [],
+    "must_keep": [
+      "someone",
+      "J-1",
+      "F-1",
+      "MyISSS"
+    ],
+    "note": "International 10 (hard): No personal details; immigration codes are not IDs."
+  },
+  {
+    "text": "I am Noor Bell, student ID 0714311. My I-20 shows a program end date of June 12, 2027. Can ISS explain how to correct it?",
+    "must_hide": [
+      "Noor Bell",
+      "0714311"
+    ],
+    "must_keep": [
+      "I-20",
+      "June 12, 2027",
+      "ISS"
+    ],
+    "note": "International 11 (hard): Leading zero in ID and unrelated date."
+  },
+  {
+    "text": "Can MyISSS show the status of my employment authorization request? My email is tessa.quill@example.com.",
+    "must_hide": [
+      "tessa.quill@example.com"
+    ],
+    "must_keep": [
+      "MyISSS"
+    ],
+    "note": "International 12: Explicit email."
+  },
+  {
+    "text": "Can the Office of Student Financial Aid explain how outside scholarships affect my award? I am Soren Pike.",
+    "must_hide": [
+      "Soren Pike"
+    ],
+    "must_keep": [
+      "Office of Student Financial Aid"
+    ],
+    "note": "Financial Aid 13: Personal name versus office name."
+  },
+  {
+    "text": "How can I correct a mistake on my WASFA? My email is lara.moss@example.com.",
+    "must_hide": [
+      "lara.moss@example.com"
+    ],
+    "must_keep": [
+      "WASFA"
+    ],
+    "note": "Financial Aid 14: Email and protected acronym."
+  },
+  {
+    "text": "Where can I find my Federal Work-Study eligibility in MyUW? My student ID is 2714315.",
+    "must_hide": [
+      "2714315"
+    ],
+    "must_keep": [
+      "Federal Work-Study",
+      "MyUW"
+    ],
+    "note": "Financial Aid 15: ID with two protected terms."
+  },
+  {
+    "text": "Does the Office of Student Financial Aid consider a $750 emergency expense when reviewing FAFSA information? My reference code is 12345678.",
+    "must_hide": [],
+    "must_keep": [
+      "Office of Student Financial Aid",
+      "$750",
+      "FAFSA",
+      "12345678"
+    ],
+    "note": "Financial Aid 16 (hard): No personal details; eight-digit reference code and dollar amount."
+  },
+  {
+    "text": "My name is June Mercer. I submitted my FAFSA in June and want to know whether MyUW shows the updated award.",
+    "must_hide": [
+      "June Mercer"
+    ],
+    "must_keep": [
+      "in June",
+      "FAFSA",
+      "MyUW"
+    ],
+    "note": "Financial Aid 17 (hard): First name also appears as a month."
+  },
+  {
+    "text": "Can the Office of Student Financial Aid explain how to accept a student loan? My phone number is 425-555-0118.",
+    "must_hide": [
+      "425-555-0118"
+    ],
+    "must_keep": [
+      "Office of Student Financial Aid"
+    ],
+    "note": "Financial Aid 18: Standard phone number."
+  },
+  {
+    "text": "How do I connect my laptop to eduroam? My name is Felix Reed.",
+    "must_hide": [
+      "Felix Reed"
+    ],
+    "must_keep": [
+      "eduroam"
+    ],
+    "note": "IT 19: Lowercase UW service name."
+  },
+  {
+    "text": "Can UW-IT help me install software from the UW Software Catalog? My student ID is 2714320.",
+    "must_hide": [
+      "2714320"
+    ],
+    "must_keep": [
+      "UW-IT",
+      "UW Software Catalog"
+    ],
+    "note": "IT 20: Student ID and overlapping service names."
+  },
+  {
+    "text": "How do I restore a deleted file in UW Google Drive? My contact email is ina.wren@example.com.",
+    "must_hide": [
+      "ina.wren@example.com"
+    ],
+    "must_keep": [
+      "UW Google Drive"
+    ],
+    "note": "IT 21: Email with multiword service name."
+  },
+  {
+    "text": "Can I use Zoom, Panopto and Microsoft Teams on a borrowed laptop? Someone suggested asking UW-IT.",
+    "must_hide": [],
+    "must_keep": [
+      "Zoom",
+      "Panopto",
+      "Microsoft Teams",
+      "Someone",
+      "UW-IT"
+    ],
+    "note": "IT 22 (hard): No personal details; capitalized brands and generic word."
+  },
+  {
+    "text": "My name is Drew Finch. Canvas displays error 404 and my support ticket is 12345678. Can UW-IT help?",
+    "must_hide": [
+      "Drew Finch"
+    ],
+    "must_keep": [
+      "Canvas",
+      "404",
+      "12345678",
+      "UW-IT"
+    ],
+    "note": "IT 23 (hard): Preserve error and ticket numbers."
+  },
+  {
+    "text": "Can UW-IT help me set up email forwarding? My contact email is nora.field@example.com.",
+    "must_hide": [
+      "nora.field@example.com"
+    ],
+    "must_keep": [
+      "UW-IT"
+    ],
+    "note": "IT 24: Standard email."
+  },
+  {
+    "text": "Can Housing & Food Services explain how to change my dining plan? My name is Elin Frost.",
+    "must_hide": [
+      "Elin Frost"
+    ],
+    "must_keep": [
+      "Housing & Food Services"
+    ],
+    "note": "Housing 25: Name and office with ampersand."
+  },
+  {
+    "text": "Where can I request a repair for my room in Maple Hall? My phone number is 206-555-0126.",
+    "must_hide": [
+      "206-555-0126"
+    ],
+    "must_keep": [
+      "Maple Hall"
+    ],
+    "note": "Housing 26: Standard hyphenated phone."
+  },
+  {
+    "text": "Can I check my housing room assignment in the StarRez Housing Portal? My student number is 2714327.",
+    "must_hide": [
+      "2714327"
+    ],
+    "must_keep": [
+      "StarRez Housing Portal"
+    ],
+    "note": "Housing 27: ID and multiword portal name."
+  },
+  {
+    "text": "My Neighbor said that Terry Hall and Alder Hall have different laundry facilities. Can HFS confirm?",
+    "must_hide": [],
+    "must_keep": [
+      "Neighbor",
+      "Terry Hall",
+      "Alder Hall",
+      "HFS"
+    ],
+    "note": "Housing 28 (hard): Building names resemble personal names; no personal details."
+  },
+  {
+    "text": "Can HFS explain how to request a room change? My name is Morgan Ash.",
+    "must_hide": [
+      "Morgan Ash"
+    ],
+    "must_keep": [
+      "HFS"
+    ],
+    "note": "Housing 29: Explicit personal name."
+  },
+  {
+    "text": "Can HFS explain the guest policy for residence halls? My student ID is 2714330.",
+    "must_hide": [
+      "2714330"
+    ],
+    "must_keep": [
+      "HFS",
+      "residence halls"
+    ],
+    "note": "Housing 30: Seven-digit student ID."
   }
 ]
