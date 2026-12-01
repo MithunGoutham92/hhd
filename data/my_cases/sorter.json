@@ -1,7 +1,133 @@
+
 [
   {
-    "question": "My Duo app stopped working after I got a new phone. How can I log in to MyUW?",
+    "question": "Where can I see my unofficial transcript?",
+    "office": "registrar"
+  },
+  {
+    "question": "How do I add another class after the quarter starts?",
+    "office": "registrar"
+  },
+  {
+    "question": "Where can I check the dates for spring quarter registration?",
+    "office": "registrar"
+  },
+  {
+    "question": "How can I request a new I-20 after changing my program?",
+    "office": "international_student"
+  },
+  {
+    "question": "Who can explain the OPT application process?",
+    "office": "international_student"
+  },
+  {
+    "question": "Do J-1 students need a valid DS-2019 to return from a trip?",
+    "office": "international_student"
+  },
+  {
+    "question": "What documents do I need to apply for WASFA?",
+    "office": "financial_aid"
+  },
+  {
+    "question": "How can I find out whether I qualify for a grant?",
+    "office": "financial_aid"
+  },
+  {
+    "question": "When will my student loan funds be disbursed?",
+    "office": "financial_aid"
+  },
+  {
+    "question": "How do I recover my forgotten UW NetID?",
+    "office": "it"
+  },
+  {
+    "question": "I keep receiving Duo requests that I did not initiate. What should I do?",
+    "office": "it"
+  },
+  {
+    "question": "My UW email will not sync with my laptop.",
+    "office": "it"
+  },
+  {
+    "question": "Where can I check my residence hall room assignment?",
+    "office": "housing"
+  },
+  {
+    "question": "How do I submit an application for a campus dorm?",
+    "office": "housing"
+  },
+  {
+    "question": "Can I request a different roommate in my residence hall?",
+    "office": "housing"
+  },
+  {
+    "question": "Where can I buy a used bicycle?",
+    "office": "unknown"
+  },
+  {
+    "question": "Who can help me find a dentist?",
+    "office": "unknown"
+  },
+  {
+    "question": "What is the best camera for taking portraits?",
+    "office": "unknown"
+  },
+  {
+    "question": "Where can I join a campus photography club?",
+    "office": "unknown"
+  },
+  {
+    "question": "How do I reserve a table at a restaurant?",
+    "office": "unknown"
+  },
+  {
+    "question": "I am an international student, but my visa is fine. Where do I check the deadline for adding a class?",
+    "office": "registrar",
+    "note": "International status is incidental; the request is about registration."
+  },
+  {
+    "question": "My employer will reimburse the transcript fee. Where do I order the transcript?",
+    "office": "registrar",
+    "note": "Money is mentioned, but the request is about transcripts."
+  },
+  {
+    "question": "Register.UW lets me drop a class, but will taking only six credits affect my F-1 status?",
+    "office": "international_student",
+    "note": "Registration is mentioned, but the request concerns immigration."
+  },
+  {
+    "question": "I already have a job offer. Who can explain whether I need OPT authorization before starting?",
+    "office": "international_student",
+    "note": "The job offer is incidental; the request concerns immigration authorization."
+  },
+  {
+    "question": "My dorm costs are covered, but I need to know whether my grant will pay for textbooks.",
+    "office": "financial_aid",
+    "note": "Housing is incidental; the question is about grant coverage."
+  },
+  {
+    "question": "I can access MyUW just fine. Why has my scholarship not appeared in my aid package?",
+    "office": "financial_aid",
+    "note": "The portal works; the issue concerns financial aid."
+  },
+  {
+    "question": "I finished my FAFSA, but Duo blocks me from signing into MyUW. How can I restore access?",
     "office": "it",
-    "note": "Sample case: change it or replace it with your own."
+    "note": "Financial aid is incidental; the problem is authentication."
+  },
+  {
+    "question": "My housing application is complete, but I cannot open the portal because my UW password is rejected. How do I fix my login?",
+    "office": "it",
+    "note": "Housing is incidental; the request is technical access."
+  },
+  {
+    "question": "I received financial aid, but I want to know if the dorm application deposit is refundable.",
+    "office": "housing",
+    "note": "The payment concerns housing, not aid."
+  },
+  {
+    "question": "My NetID works normally. How do I withdraw my residence hall application in StarRez?",
+    "office": "housing",
+    "note": "The login works; the request concerns housing cancellation."
   }
 ]
