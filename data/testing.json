@@ -1,0 +1,14 @@
+[
+  {
+    "time": "2026-12-01 10:20",
+    "email_id": "alex.morgan@example.com",
+    "subject": "Official transcript cost",
+    "body": "Hello, I am applying for an internship and need to order an official UW transcript. How much does it cost to order one? Thank you!"
+  },
+  {
+    "time": "2026-12-01 11:35",
+    "email_id": "emily.carter@example.com",
+    "subject": "Duo authentication on a new phone",
+    "body": "Hello, my name is Emily Carter and my student ID is 2714826. I recently got a new phone and need to set up Duo authentication again to access MyUW. What steps should I follow? Thank you for your help."
+  }
+]
