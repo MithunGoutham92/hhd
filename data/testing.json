@@ -41,5 +41,17 @@
     "email_id": "jamie.lin@example.com",
     "subject": "Winter tuition deadline",
     "body": "Hi, when is tuition due for Winter 2027? Thank you for your help!"
+   },
+  {
+    "time": "2026-12-03 14:00",
+    "email_id": "sophie.wilson@example.com",
+    "subject": "Photography spots near campus",
+    "body": "Hello, I recently moved to Seattle and enjoy photography. Could you recommend some good places to take photos around the UW campus and tell me the best time of day to visit? Thank you!"
+  },
+  {
+    "time": "2026-12-03 14:15",
+    "email_id": "olivia.lee@example.com",
+    "subject": "Request to waive housing cancellation fee",
+    "body": "Hello, I applied for Winter 2027 on-campus housing two weeks ago and have already been assigned a room. Due to an unexpected change in my family situation, I need to cancel my housing application. Is it possible to waive the cancellation fee in my case? Thank you for your help!"
   }
 ]
