@@ -16,6 +16,7 @@ Output (dict):
 Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/privacy.py      Score it: python3 score.py privacy
 """
+import re
 import ollama
 
 # This lets the file work both as "python3 llm/privacy.py" and as "from llm.privacy import ...".
@@ -132,30 +133,32 @@ def should_hide(item, key, text, uw_terms):
     if not item or item not in text:
         return False
 
-    # Protect UW offices, websites and systems.
-    for term in uw_terms:
-        if not isinstance(term, str) or not term:
-            continue
+    # UW terms protect names, not personal emails or phone numbers.
+    if key == "names":
+        # Protect UW offices, websites and systems.
+        for term in uw_terms:
+            if not isinstance(term, str) or not term:
+                continue
 
-        if item.lower() in term.lower():
-            return False
+            if item.lower() in term.lower():
+                return False
 
-        if term.lower() in item.lower():
-            return False
+            if term.lower() in item.lower():
+                return False
 
-    # Additional protection for common UW terms.
-    protected_terms = [
-        "MyUW", "UW NetID", "Duo", "FAFSA",
-        "Canvas", "Workday", "Husky Card",
-        "UW Registrar", "HuskyHelpDesk"
-    ]
+        # Additional protection for common UW terms.
+        protected_terms = [
+            "MyUW", "UW NetID", "Duo", "FAFSA",
+            "Canvas", "Workday", "Husky Card",
+            "UW Registrar", "HuskyHelpDesk"
+        ]
 
-    for term in protected_terms:
-        if item.lower() in term.lower():
-            return False
+        for term in protected_terms:
+            if item.lower() in term.lower():
+                return False
 
-        if term.lower() in item.lower():
-            return False
+            if term.lower() in item.lower():
+                return False
 
     if key == "names":
         if item.lower() in NOT_NAMES:
@@ -244,9 +247,9 @@ def redact(text):
     replacements.sort(key=lambda entry: len(entry[0]), reverse=True)
 
     for item, placeholder in replacements:
-        if item in redacted_text:
-            items_hidden += redacted_text.count(item)
-            redacted_text = redacted_text.replace(item, placeholder)
+        pattern = r"(?<!\w)" + re.escape(item) + r"(?!\w)"
+        redacted_text, count = re.subn(pattern, placeholder, redacted_text)
+        items_hidden += count
 
     return {
         "redacted_text": redacted_text,

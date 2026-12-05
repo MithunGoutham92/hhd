@@ -87,7 +87,10 @@ Output:</query>"""
     return prompt
 
 def check_sentence(sentence, policy_text):
-    if sentence in policy_text:
+    if not sentence.strip():
+        raise ValueError("Cannot check an empty sentence.")
+
+    if sentence in split_sentences(policy_text):
         return {"status": "supported"}
 
     prompt = build_prompt(sentence, policy_text)
@@ -129,6 +132,8 @@ def check_answer(answer, policy_text):
     # A helper function such as check_sentence(sentence, policy_text) keeps check_answer short.
     """Check each sentence of a draft answer against the UW policy text."""
     sentences = split_sentences(answer)
+    if not sentences:
+        raise ValueError("Cannot check an empty answer.")
     checks = []
     status_overall = "supported"
     for s in sentences:

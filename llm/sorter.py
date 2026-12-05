@@ -87,6 +87,8 @@ Classification rules:
   belong to international_student.
 - Technical access problems belong to it.
 - Housing deposits and payments belong to housing.
+- Tuition payment deadlines belong to financial_aid, not registrar. A quarter
+  name such as Winter 2027 does not make a tuition question a registration question.
 - Do not choose unknown if a listed office can
   handle the request.
 - Questions about when or how to add, drop, withdraw from, swap, or change a class
@@ -128,6 +130,10 @@ Output: {"office": "unknown", "urgency": "low", "reason": "Restaurant recommenda
 Example 7
 Question: My Duo account works, but I need to add a class before registration closes tonight.
 Output: {"office": "registrar", "urgency": "high", "reason": "The main request is an urgent course registration issue handled by the registrar."}
+
+Example 8
+Question: When is tuition due for Winter 2027?
+Output: {"office": "financial_aid", "urgency": "low", "reason": "The financial aid office handles tuition due dates."}
 """
 
 output_format = """

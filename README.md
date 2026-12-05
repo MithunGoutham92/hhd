@@ -4,6 +4,12 @@ Husky Help Desk answers UW students' questions from UW office policies. A studen
 
 Every LLM call runs on your own computer using llama3.2 for consistency across teams and teammates. 
 
+Run a batch of emails with `python3 main.py data/testing.json` (or another JSON
+file in the same format). Each run appends records to `data/history.json`.
+Run `python3 -m unittest -v test_workflow` for regression checks without Ollama.
+`data/blind_testing.json` contains 10 additional emails: seven policy questions,
+two questions needing staff assistance, and one private-data request.
+
 ## Goals
 
 The assistant receives emails as JSON objects that look like this:
