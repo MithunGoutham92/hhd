@@ -232,26 +232,76 @@ def redact(text):
     items_hidden = 0
     uw_terms = answer["uw_terms"]
 
+    # Keep track of the original private information.
+    private_data = {
+        "names": [],
+        "student_numbers": [],
+        "phones": [],
+        "emails": []
+    }
+
     # Collect valid personal details and their placeholders.
     replacements = []
 
     for key in PLACEHOLDERS:
         for item in answer[key]:
             if should_hide(item, key, text, uw_terms):
-                replacements.append((item, PLACEHOLDERS[key]))
+                replacements.append((item, PLACEHOLDERS[key], key))
 
     # Replace longer items first to avoid partial replacements.
     replacements.sort(key=lambda entry: len(entry[0]), reverse=True)
 
-    for item, placeholder in replacements:
+    for item, placeholder, key in replacements:
         if item in redacted_text:
             items_hidden += redacted_text.count(item)
             redacted_text = redacted_text.replace(item, placeholder)
 
+            # Store the original value under its corresponding category.
+            if item not in private_data[key]:
+                private_data[key].append(item)
+
     return {
         "redacted_text": redacted_text,
-        "items_hidden": items_hidden
+        "items_hidden": items_hidden,
+        "private_data": private_data
     }
+
+### KEY REPLACEMENT MADE: 
+#     replacements.append((item, PLACEHOLDERS[key]))
+# to: replacements.append((item, PLACEHOLDERS[key], key))
+
+### EXPLANATION:
+# allows us to keep track of which category each extracted item belongs to 
+# when we subsequently replace it.
+
+# We only save items that were validated by should_hide() and actually replaced in the text, 
+# rather than blindly saving everything returned by the LLM.
+
+#### REPLACED THE FOLLOWING WITH ABOVE TO ENABLE COLLECTING private_data TERMS ####
+#    redacted_text = text
+#    items_hidden = 0
+#    uw_terms = answer["uw_terms"]
+
+    # Collect valid personal details and their placeholders.
+#    replacements = []
+
+#    for key in PLACEHOLDERS:
+#        for item in answer[key]:
+#            if should_hide(item, key, text, uw_terms):
+#                replacements.append((item, PLACEHOLDERS[key]))
+
+    # Replace longer items first to avoid partial replacements.
+#    replacements.sort(key=lambda entry: len(entry[0]), reverse=True)
+
+#    for item, placeholder in replacements:
+#        if item in redacted_text:
+#            items_hidden += redacted_text.count(item)
+#            redacted_text = redacted_text.replace(item, placeholder)
+
+#    return {
+#        "redacted_text": redacted_text,
+#        "items_hidden": items_hidden
+#    }
 
 
 #def redact(text):

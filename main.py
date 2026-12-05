@@ -10,7 +10,7 @@ from llm.language import to_english
 from llm.privacy import redact
 from llm.reply import draft_policy_answer
 from llm.sorter import classify
-from llm.utils import load_data
+from llm.utils import load_data, save_data
 
 
 def office_policies(office):
@@ -20,11 +20,39 @@ def office_policies(office):
             policies.append(policy)
     return policies
 
+### ADDED NEW FUNCTION: implementing saving private data to private_data.json
+def save_private_data(private_data):
+    """Saves extracted personal information for staff access."""
+
+    # Do not create a record if no private information was found.
+    if not any(private_data.values()):
+        return
+
+    private_records = load_data("private_records.json")
+
+    record = {
+        # format: private_001, private_002, etc
+        "id": f"private_{len(private_records) + 1:03d}",
+        "names": private_data["names"],
+        "student_numbers": private_data["student_numbers"],
+        "phones": private_data["phones"],
+        "emails": private_data["emails"]
+    }
+
+    private_records.append(record)
+
+    save_data("private_records.json", private_records)
+
+
 
 def handle_question(message):
     """Runs one question through every tool and prints a checked answer."""
     english = to_english(message)
     redacted = redact(english["english_text"])
+    
+    # ONLY ADDITION MADE: Save the extracted personal information separately.
+    save_private_data(redacted["private_data"])
+
     question = redacted["redacted_text"]
     sorted_question = classify(question)
     print(f"[{english['language']} | {sorted_question['office']} | {sorted_question['urgency']}]")
