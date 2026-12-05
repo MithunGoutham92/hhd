@@ -156,9 +156,11 @@ def extract(policy_text):
                 continue
 
             # Remove empty strings and duplicate entries.
+            # Exclude dollar amounts incorrectly classified as deadlines.
             
             deadlines = list(dict.fromkeys(
-                item for item in answer["deadlines"] if item
+                item for item in answer["deadlines"]
+                if item and "$" not in item
             ))
 
             # Complete date ranges such as "from DATE to DATE".
