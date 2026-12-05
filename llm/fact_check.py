@@ -22,6 +22,7 @@ Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/fact_check.py      Score it: python3 score.py fact_check
 """
 import re
+from itertools import combinations
 
 import ollama
 
@@ -207,6 +208,33 @@ def _select_evidence(sentence, policy_sentences):
     raise ValueError("Could not select valid fact-check evidence after 3 tries.")
 
 
+def _recover_evidence(sentence, policy_sentences, question=None):
+    """Verify a small set of complete source sentences when selection fails.
+
+    The full policy must already support the claim. An empty selection or an
+    unrelated conditional sentence in an oversized selection should not erase
+    a supported fact. Try at most three relevant sentences and their three
+    pairs; each candidate must pass the same numeric/condition guards and a
+    fresh semantic check against that candidate alone.
+    """
+    claim_words = _tokens(sentence)
+    ranked = sorted(policy_sentences,
+                    key=lambda source: len(claim_words & _tokens(source)), reverse=True)
+    sources = [source for source in ranked if claim_words & _tokens(source)][:3]
+    candidates = [(source,) for source in sources] + list(combinations(sources, 2))
+    for candidate in candidates:
+        evidence = list(candidate)
+        if not _valid_evidence(sentence, evidence, policy_sentences, question):
+            continue
+        response = ollama.generate(
+            model="llama3.2", prompt=build_prompt(sentence, " ".join(evidence), question),
+            format="json", options={"num_predict": 100, "temperature": 0},
+        )
+        if read_json(response.response).get("status") == "supported":
+            return True
+    return False
+
+
 def check_sentence(sentence, policy_text, question=None, answer_context=""):
     if not sentence.strip():
         raise ValueError("Cannot check an empty sentence.")
@@ -244,6 +272,8 @@ def check_sentence(sentence, policy_text, question=None, answer_context=""):
             if evidence is None:
                 evidence = _select_evidence(sentence, policy_sentences)
             supported = _valid_evidence(sentence, evidence, policy_sentences, question)
+            if not supported:
+                supported = _recover_evidence(sentence, policy_sentences, question)
             return {"status": "supported" if supported else "unsupported"}
 
     raise ValueError(
