@@ -115,7 +115,7 @@ def extract(policy_text):
     prompt = build_prompt(policy_text)
 
     # Match dollar amounts directly from the original policy.
-    amount_pattern = r"\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\$\d+(?:\.\d{2})?"
+    amount_pattern = r"\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?"
     source_fees = list(dict.fromkeys(
         re.findall(amount_pattern, policy_text)
     ))
