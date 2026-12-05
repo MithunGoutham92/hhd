@@ -188,6 +188,23 @@ def extract(policy_text):
                 item for item in answer["required_documents"] if item
             ))
 
+             # Exclude dates that only mark the start of a late fee.
+            late_fee_pattern = (
+                rf"\blate\s+(?:submission\s+|payment\s+)?fee"
+                rf"[^.!?]*?\bstarting\s+({date})"
+            )
+
+            late_fee_dates = re.findall(
+                late_fee_pattern,
+                policy_text,
+                flags=re.IGNORECASE
+            )
+
+            deadlines = [
+                item for item in deadlines
+                if item not in late_fee_dates
+            ]
+
             # Every deadline must appear in the policy.
             if any(item not in policy_text for item in deadlines):
                 continue

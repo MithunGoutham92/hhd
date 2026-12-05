@@ -235,15 +235,15 @@
     "note": "Two dates with different roles; fictional practice policy"
   },
   {
-  "policy_text": "The scholarship deadline is February 28, 2027. A late submission fee of $35 applies starting March 1, 2027.",
-  "deadlines": [
-    "February 28, 2027"
-  ],
-  "fees": [
-    "$35"
-  ],
-  "note": "Exclude the late fee start date; fictional practice policy"
-},
+    "policy_text": "The scholarship deadline is February 28, 2027. A late submission fee of $35 applies starting March 1, 2027.",
+    "deadlines": [
+      "February 28, 2027"
+    ],
+    "fees": [
+      "$35"
+    ],
+    "note": "Deadline included and late fee start date excluded; fictional practice policy"
+  },
   {
     "policy_text": "Students should upload the medical authorization form. A $75 charge applies if submitted after January 8, 2027.",
     "deadlines": [
@@ -275,5 +275,52 @@
       "$40"
     ],
     "note": "Hard case: waived charge still explicitly mentioned; fictional practice policy"
+  },
+  {
+    "policy_text": "The tuition fee is $1250.50 and must be paid by January 22, 2027.",
+    "deadlines": [
+      "January 22, 2027"
+    ],
+    "fees": [
+      "$1250.50"
+    ],
+    "note": "Regression test for unformatted decimal amount"
+  },
+  {
+    "policy_text": "The housing payment is $1,250.50.",
+    "deadlines": [],
+    "fees": [
+      "$1,250.50"
+    ],
+    "note": "Regression test for amount with comma and decimal"
+  },
+  {
+    "policy_text": "The program fee is $1250.",
+    "deadlines": [],
+    "fees": [
+      "$1250"
+    ],
+    "note": "Regression test for four-digit amount without comma"
+  },
+  {
+    "policy_text": "Applications must be submitted by August 15, 2027. A late fee of $25 applies starting August 16, 2027.",
+    "deadlines": [
+      "August 15, 2027"
+    ],
+    "fees": [
+      "$25"
+    ],
+    "note": "Regression test for late fee start date exclusion"
+  },
+  {
+    "policy_text": "A $50 charge applies if submitted after September 10, 2027.",
+    "deadlines": [
+      "September 10, 2027"
+    ],
+    "fees": [
+      "$50"
+    ],
+    "note": "Regression test for preserving conditional deadlines"
   }
+
 ]
