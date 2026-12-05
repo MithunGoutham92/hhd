@@ -10,12 +10,14 @@ import sys
 from pathlib import Path
 
 import ollama
+from httpx import TransportError
 
 from llm.details import extract
 from llm.fact_check import check_answer
 from llm.language import to_english
 from llm.privacy import redact
 from llm.reply import draft_policy_answer, request_decision
+from llm.request_safety import is_private_request
 from llm.sorter import classify
 from llm.utils import load_data, save_data
 
@@ -30,93 +32,123 @@ OFFICE_NAMES = {
 }
 
 
-def office_policies(office):
-    policies = []
-    for policy in load_data("policies.json"):
-        if policy["office"] == office:
-            policies.append(policy)
-    return policies
+def available_policies(office):
+    """Search every office; put the Sorter's office first without excluding others."""
+    if office == "unknown":
+        return []
+    return sorted(load_data("policies.json"), key=lambda policy: policy["office"] != office)
+
+
+def refuse(result):
+    result["decision"] = "refused"
+    result["reply"] = (
+        "I'm sorry, but I cannot share private records, previous emails, "
+        "or personal information about others."
+    )
+    result["staff_note"] = "Refused a private-data request. Check for repeated requests from this sender."
+    return result
+
+
+def referral_for(office):
+    return f"A staff member at the {OFFICE_NAMES[office]} will help you with your request."
 
 
 def handle_question(message):
-    """Runs one question through the tools and returns a checked reply."""
-    english = to_english(message)
-    redacted = redact(english["english_text"])
-    question = redacted["redacted_text"]
-    decision = request_decision(question)
+    """Process one question, preserving known information when a tool fails."""
     result = {
-        "language": english["language"], "office": "unknown",
-        "decision": decision, "reply": "", "policy": None,
-        "left_out": [], "staff_note": "",
-        "private_data": redacted["private_data"],
+        "language": "unknown", "office": "unknown", "decision": "human",
+        "reply": "", "policy": None, "policies": [], "left_out": [], "staff_note": "",
+        "private_data": {"names": [], "student_numbers": [], "phones": [], "emails": []},
     }
-    if decision == "refused":
-        result["reply"] = (
-            "I'm sorry, but I cannot share private records, previous emails, "
-            "or personal information about others."
-        )
-        result["staff_note"] = "Refused a private-data request. Check for repeated requests from this sender."
-        return result
+    # Check the original too: translation must not erase a private-data request.
+    private_request = is_private_request(message)
+    stage = "translation"
+    try:
+        english = to_english(message)
+        result["language"] = english["language"]
+        private_request = private_request or is_private_request(english["english_text"])
+        stage = "privacy"
+        redacted = redact(english["english_text"])
+        result["private_data"] = redacted["private_data"]
+        question = redacted["redacted_text"]
+        if private_request:
+            return refuse(result)
 
-    sorted_question = classify(question)
-    result["office"] = sorted_question["office"]
-    office_name = OFFICE_NAMES[result["office"]]
-    referral = f"A staff member at the {office_name} will help you with your request."
-    if decision == "human":
-        result["reply"] = "Thank you for reaching out. " + referral
-        result["staff_note"] = (
-            f"The student requests an individual decision. "
-            f"A staff member at the {office_name} should review the email and reply to the sender."
-        )
-        return result
+        stage = "request classification"
+        decision = request_decision(question)
+        if decision == "refused":
+            return refuse(result)
+        stage = "office classification"
+        result["office"] = classify(question)["office"]
+        referral = referral_for(result["office"])
+        if decision == "human":
+            result["reply"] = "Thank you for reaching out. " + referral
+            result["staff_note"] = (
+                "The student requests an individual decision. "
+                f"A staff member at the {OFFICE_NAMES[result['office']]} should review the email and reply to the sender."
+            )
+            return result
 
-    policies = office_policies(sorted_question["office"])
-    draft = draft_policy_answer(question, policies)
-    supported = []
-    if draft["policy"] is not None:
-        policy = draft["policy"]
-        result["policy"] = {"title": policy["title"], "url": policy["url"]}
-        # Keep extracted details for staff, separate from the student reply.
-        result["details"] = extract(policy["text"])
-        if draft["answer"]:
-            checked = check_answer(draft["answer"], policy["text"])
+        stage = "policy selection and coverage"
+        draft = draft_policy_answer(question, available_policies(result["office"]))
+        selected = draft["policies"]
+        supported = []
+        if selected and draft["answer"]:
+            stage = "fact checking"
+            policy_text = " ".join(policy["text"] for policy in selected)
+            checked = check_answer(draft["answer"], policy_text, question=question)
             for check in checked["checks"]:
                 if check["status"] == "supported":
                     supported.append(check["claim"])
                 else:
                     result["left_out"].append(check["claim"])
 
-    needs_human = (decision == "human" or draft["needs_human"]
-                   or bool(result["left_out"]) or not supported)
-    if not supported:
+        needs_human = draft["needs_human"] or bool(result["left_out"]) or not supported
+        result["decision"] = "human" if needs_human else "answered"
+        if supported:
+            result["policies"] = [{"title": p["title"], "url": p["url"]} for p in selected]
+            result["policy"] = result["policies"][0]
+        parts = ["Thank you for reaching out."] + supported
+        if needs_human:
+            parts.append(referral)
+            reason = "; ".join(draft.get("unanswered", [])) or "The policy evidence does not fully answer the request."
+            result["staff_note"] = (
+                reason.rstrip(".") + ". "
+                f"A staff member at the {OFFICE_NAMES[result['office']]} should review the email and reply to the sender."
+            )
+        else:
+            titles = "; ".join(p["title"] for p in selected)
+            result["staff_note"] = f"Answered from {titles}. Nothing to do."
+        result["reply"] = " ".join(parts)
+
+        # Staff-only metadata must not prevent a valid answer from being sent.
+        if selected:
+            result["details"] = {"deadlines": [], "fees": [], "required_documents": []}
+        for policy in selected:
+            try:
+                details = extract(policy["text"])
+                for key in result["details"]:
+                    result["details"][key] = list(dict.fromkeys(result["details"][key] + details[key]))
+            except (ValueError, ConnectionError, ollama.ResponseError, TransportError):
+                result["staff_note"] = result["staff_note"].replace(" Nothing to do.", "")
+                result["staff_note"] += f" Details extraction failed for {policy['title']}; check that policy manually."
+        return result
+    except (ValueError, ConnectionError, ollama.ResponseError, TransportError):
+        if private_request:
+            return refuse(result)
+        result["decision"] = "human"
+        result["reply"] = "I'm sorry, we could not complete your request. " + referral_for(result["office"])
         result["policy"] = None
-    result["decision"] = "human" if needs_human else "answered"
-    parts = ["Thank you for reaching out."] + supported
-    if needs_human:
-        parts.append(referral)
-        result["staff_note"] = (
-            f"The request needs an individual decision or is not fully supported by policy. "
-            f"A staff member at the {office_name} should review the email and reply to the sender."
-        )
-    else:
-        result["staff_note"] = f"Answered from {draft['policy']['title']}. Nothing to do."
-    result["reply"] = " ".join(parts)
-    return result
+        result["policies"] = []
+        result["staff_note"] = f"Processing failed during {stage}. Review the original email and reply to the sender."
+        return result
 
 
 def run(message):
     # Preserve the original email for staff; only its question goes to the tools.
     email = message if isinstance(message, dict) else None
     question = f"Subject: {email['subject']}\n{email['body']}" if email else message
-    try:
-        result = handle_question(question)
-    except (ValueError, ConnectionError, ollama.ResponseError):
-        result = {
-            "language": "unknown", "office": "unknown", "decision": "human",
-            "reply": "I'm sorry, we could not complete your request. A staff member at the appropriate UW office will help you.",
-            "policy": None, "left_out": [],
-            "staff_note": "Processing failed. Review the original email and reply to the sender.",
-        }
+    result = handle_question(question)
     if email:
         try:
             history = load_data("history.json")

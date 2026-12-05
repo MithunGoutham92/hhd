@@ -1,17 +1,27 @@
 # HuskyHelpDesk
 
-Husky Help Desk answers UW students' questions from UW office policies. A student may write in any language. The assistant translates the question, hides personal details (names, student numbers, phone numbers and email addresses) so that the later tools never see them, chooses the UW office that handles the question, drafts an answer from the policy, and lists deadlines and fees.
+Husky Help Desk answers UW students' questions from UW office policies. A student may write in any language. The assistant translates the question, hides personal details (names, student numbers, phone numbers and email addresses) so that the later tools never see them, chooses the UW office that handles the question, selects all relevant policies, and checks whether their text answers the whole request. Replies keep the complete short policy paragraphs so that conditions and exceptions stay together. Deadlines and fees are kept as staff metadata.
 
 Every LLM call runs on your own computer using llama3.2 for consistency across teams and teammates. 
 
 Run a batch of emails with `python3 main.py data/testing.json` (or another JSON
-file in the same format). Each run appends records to `data/history.json`.
+file in the same format). After each email, the program appends one record to
+`data/history.json`. If that file does not exist, the first processed email
+creates it. Existing records are kept, so running the same batch twice appends
+the emails twice. Interactive questions and `demo` do not create history records
+because they have no email sender or timestamp.
 When available, `private_data` in each history record lists the original values
 hidden by the Privacy tool. It is for staff only and is not included in replies
 or passed to later tools. Email processing does not write to `private_records.json`.
-Run `python3 -m unittest -v test_workflow` for regression checks without Ollama.
+Policy selection searches all offices (with the Sorter's office first), so a
+single email can ask about more than one policy. A separate coverage check sends
+unanswered parts to staff. Explicit requests for private files or earlier emails
+are refused before policy lookup; the model also classifies other private requests.
+A Details extraction failure is noted for staff without discarding a valid reply.
 `data/blind_testing.json` contains 10 additional emails: seven policy questions,
 two questions needing staff assistance, and one private-data request.
+Run `python3 main.py data/blind_testing.json` with Ollama to check these emails.
+This appends their results to `data/history.json`.
 
 ## Goals
 
@@ -54,7 +64,8 @@ The assistant must:
 | `office` | The office that the Sorter chose. |
 | `decision` | `"answered"` (the assistant replied from a policy), `"human"` (a person at the office must reply) or `"refused"` (the email asked for private data). |
 | `reply` | The reply body, exactly as the assistant sent it. |
-| `policy` | The title and web page of the policy the reply is based on, or `null`. |
+| `policy` | The title and web page of the primary policy the reply is based on, or `null`. |
+| `policies` | All policy titles and web pages used when a reply draws on multiple policies; an empty list when none are used. |
 | `left_out` | The sentences that Fact Checking left out of the reply (an empty list if none). |
 | `staff_note` | One or two sentences that tell staff what to look at and what to do. |
 
