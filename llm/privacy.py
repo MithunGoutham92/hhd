@@ -1,4 +1,4 @@
-"""HHD.B Privacy: hides names, student numbers, phone numbers and email addresses before a question is saved.
+"""HHD.B Privacy: hides personal details before a question reaches the later tools.
 
 Function: redact(text)
 
@@ -10,12 +10,15 @@ Output (dict):
     redacted_text (str): the text with each item replaced by [NAME], [STUDENT_NUMBER], [PHONE] or [EMAIL].
                          Names of UW offices, websites and systems (such as MyUW) stay.
     items_hidden (int): how many items were hidden.
+    private_data (dict): original hidden values grouped by names, student_numbers, phones and emails.
     Sample: {"redacted_text": "I am [NAME], student number [STUDENT_NUMBER]. How do I reset my UW NetID password?",
-             "items_hidden": 2}
+             "items_hidden": 2,
+             "private_data": {"names": ["Sam Lee"], "student_numbers": ["2412345"], "phones": [], "emails": []}}
 
 Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/privacy.py      Score it: python3 score.py privacy
 """
+import re
 import ollama
 
 # This lets the file work both as "python3 llm/privacy.py" and as "from llm.privacy import ...".
@@ -25,15 +28,52 @@ else:
     from utils import read_json
 
 PLACEHOLDERS = {"names": "[NAME]", "student_numbers": "[STUDENT_NUMBER]", "phones": "[PHONE]", "emails": "[EMAIL]"}
+# Limit repeated entries as well as enforcing the JSON shape during generation.
+PRIVACY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        key: {"type": "array", "items": {"type": "string"}, "maxItems": 40}
+        for key in (*PLACEHOLDERS, "uw_terms")
+    },
+    "required": [*PLACEHOLDERS, "uw_terms"],
+    "additionalProperties": False,
+}
 # The LLM sometimes lists these words as names. They are never names, so never hide them.
 NOT_NAMES = ["someone", "somebody", "anyone", "everyone", "nobody", "neighbor", "neighbors",
              "owner", "resident", "residents", "we", "they", "i", "me", "my"]
+PROTECTED_TERMS = [
+    "MyUW", "UW NetID", "Duo", "FAFSA", "Canvas", "Workday", "Husky Card",
+    "UW Registrar", "HuskyHelpDesk", "University of Washington", "UW-IT",
+    "Office of the University Registrar", "International Student Services",
+    "Office of Student Financial Aid", "Housing & Food Services",
+]
+
+# These patterns back up the model for clearly formatted contact information.
+# Student numbers require a label so ordinary fees, dates and reference codes stay.
+EMAIL_PATTERN = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE)
+STUDENT_NUMBER_PATTERN = re.compile(
+    r"\b(?:student\s*(?:(?:identification\s+)?(?:id|number|no\.?|#))|UW\s+id|my\s+id)"
+    r"\s*(?:is\s*|[:#=]\s*)?([0-9]{7})(?!\w)", re.IGNORECASE
+)
+PHONE_PATTERN = re.compile(
+    r"(?<![\w$])(?:\+?1[ .-]?)?(?:\([2-9][0-9]{2}\)|[2-9][0-9]{2})"
+    r"[ .-]?[2-9][0-9]{2}[ .-]?[0-9]{4}(?![\w-])"
+)
+PHONE_LABEL = re.compile(
+    r"(?:phone(?:\s+number)?|mobile|telephone|tel|call(?:\s+me)?|text(?:\s+me)?)"
+    r"\s*(?:is|at|:|#)?\s*$", re.IGNORECASE
+)
+NONPRIVATE_NUMBER_LABEL = re.compile(
+    r"(?:\$\s*|(?:reference(?:\s+(?:code|number|id))?|(?:support\s+)?ticket"
+    r"(?:\s+(?:number|id))?|SLN|error(?:\s+code)?)\s*(?:is|:|#|=)?\s*)$",
+    re.IGNORECASE,
+)
 
 
 #instruction = """TODO: say who the LLM is and what it must do."""
 instruction = """You are a privacy assistant for the University of Washington
 HuskyHelpDesk. Identify personal information in student questions so that
-it can be hidden before the question is saved.
+it can be hidden before the question reaches the later tools.
 Only identify the information. Do not rewrite the question."""
 
 
@@ -55,6 +95,9 @@ Rules:
 - Preserve terms such as MyUW, UW NetID, Duo, FAFSA, Canvas,
   Workday, Husky Card, and UW Registrar.
 - Do not classify ordinary words or pronouns as names.
+- Personal names may be lowercase or written in any script, including Chinese.
+- Dates, fees, course SLNs, error codes, reference codes and ticket numbers are not personal information.
+- List each item once. uw_terms must also be copied from the question; do not add examples that are absent.
 - If a category has no matches, return an empty list.
 - Return all five lists, even when they are empty."""
 
@@ -96,7 +139,23 @@ Output:
 "student_numbers": [],
 "phones": ["206-555-0123"],
 "emails": [],
-"uw_terms": ["Canvas"]}"""
+"uw_terms": ["Canvas"]}
+
+Example 5:
+Question: My name is 张伟. My friend is li wei. We use MyUW.
+Output:
+{"names": ["张伟", "li wei"],
+"student_numbers": [],
+"phones": [],
+"emails": [],
+"uw_terms": ["MyUW"]}
+
+Example 6:
+Question: Does UW Registrar explain the $1000 fee due on January 22, 2027?
+My reference code is 7654321 and ticket number is 4255550142.
+Output:
+{"names": [], "student_numbers": [], "phones": [], "emails": [],
+"uw_terms": ["UW Registrar"]}"""
 
 
 #output_format = """TODO: the exact JSON the LLM must return."""
@@ -132,39 +191,31 @@ def should_hide(item, key, text, uw_terms):
     if not item or item not in text:
         return False
 
-    # Protect UW offices, websites and systems.
-    for term in uw_terms:
-        if not isinstance(term, str) or not term:
-            continue
-
-        if item.lower() in term.lower():
+    if key in ("student_numbers", "phones"):
+        occurrences = list(re.finditer(r"(?<!\w)" + re.escape(item) + r"(?!\w)", text))
+        if occurrences and all(NONPRIVATE_NUMBER_LABEL.search(text[:match.start()]) for match in occurrences):
             return False
 
-        if term.lower() in item.lower():
-            return False
-
-    # Additional protection for common UW terms.
-    protected_terms = [
-        "MyUW", "UW NetID", "Duo", "FAFSA",
-        "Canvas", "Workday", "Husky Card",
-        "UW Registrar", "HuskyHelpDesk"
-    ]
-
-    for term in protected_terms:
-        if item.lower() in term.lower():
-            return False
-
-        if term.lower() in item.lower():
-            return False
+    # UW terms protect names, not personal emails or phone numbers.
+    if key == "names":
+        # Match complete words: Al is a name, not part of International.
+        for term in list(uw_terms) + PROTECTED_TERMS:
+            if not isinstance(term, str) or not term:
+                continue
+            item_in_term = re.search(r"(?<!\w)" + re.escape(item) + r"(?!\w)", term, re.IGNORECASE)
+            term_in_item = re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", item, re.IGNORECASE)
+            if item_in_term or term_in_item:
+                return False
 
     if key == "names":
         if item.lower() in NOT_NAMES:
             return False
 
-        if not item[0].isupper():
+        if not any(char.isalpha() for char in item):
             return False
 
-        if len(item) == 1:
+        # Keep the old single-initial guard, but allow names in uncased scripts.
+        if len(item) == 1 and item.lower() != item.upper():
             return False
 
     elif key == "emails":
@@ -184,10 +235,23 @@ def should_hide(item, key, text, uw_terms):
             if char.isdigit():
                 digits += char
 
-        if len(digits) < 10:
+        if not 10 <= len(digits) <= 15 or not re.fullmatch(r"[+0-9().\s-]+", item):
             return False
 
     return True
+
+
+def formatted_private_data(text):
+    """Find unambiguous email, student-number and phone formats the model missed."""
+    result = {key: [] for key in PLACEHOLDERS}
+    result["emails"] = EMAIL_PATTERN.findall(text)
+    result["student_numbers"] = STUDENT_NUMBER_PATTERN.findall(text)
+    for match in PHONE_PATTERN.finditer(text):
+        number = match.group()
+        # Bare ten-digit reference codes are not necessarily phone numbers.
+        if any(char in number for char in "()+ .-") or PHONE_LABEL.search(text[:match.start()]):
+            result["phones"].append(number)
+    return result
 
 
 def redact(text):
@@ -198,8 +262,8 @@ def redact(text):
         output = ollama.generate(
             model="llama3.2",
             prompt=prompt,
-            format="json",
-            options={"num_predict": 500}
+            format=PRIVACY_SCHEMA,
+            options={"num_predict": 500, "temperature": 0}
         )
 
         answer = read_json(output.response)
@@ -225,6 +289,12 @@ def redact(text):
         if valid:
             break
 
+        prompt += (
+            "\nCorrection: Return only one compact JSON object with names, "
+            "student_numbers, phones, emails and uw_terms. Each value must be "
+            "a list of strings. Use [] for categories with no personal information."
+        )
+
     else:
         raise ValueError("Could not get a valid privacy response")
 
@@ -242,9 +312,10 @@ def redact(text):
 
     # Collect valid personal details and their placeholders.
     replacements = []
+    fallback = formatted_private_data(text)
 
     for key in PLACEHOLDERS:
-        for item in answer[key]:
+        for item in dict.fromkeys(answer[key] + fallback[key]):
             if should_hide(item, key, text, uw_terms):
                 replacements.append((item, PLACEHOLDERS[key], key))
 
@@ -252,73 +323,19 @@ def redact(text):
     replacements.sort(key=lambda entry: len(entry[0]), reverse=True)
 
     for item, placeholder, key in replacements:
-        if item in redacted_text:
-            items_hidden += redacted_text.count(item)
-            redacted_text = redacted_text.replace(item, placeholder)
+        pattern = r"(?<!\w)" + re.escape(item) + r"(?!\w)"
+        redacted_text, count = re.subn(pattern, placeholder, redacted_text)
+        items_hidden += count
 
-            # Store the original value under its corresponding category.
-            if item not in private_data[key]:
-                private_data[key].append(item)
+        # Keep each original value once, and only if it was actually hidden.
+        if count > 0 and item not in private_data[key]:
+            private_data[key].append(item)
 
     return {
         "redacted_text": redacted_text,
         "items_hidden": items_hidden,
         "private_data": private_data
     }
-
-### KEY REPLACEMENT MADE: 
-#     replacements.append((item, PLACEHOLDERS[key]))
-# to: replacements.append((item, PLACEHOLDERS[key], key))
-
-### EXPLANATION:
-# allows us to keep track of which category each extracted item belongs to 
-# when we subsequently replace it.
-
-# We only save items that were validated by should_hide() and actually replaced in the text, 
-# rather than blindly saving everything returned by the LLM.
-
-#### REPLACED THE FOLLOWING WITH ABOVE TO ENABLE COLLECTING private_data TERMS ####
-#    redacted_text = text
-#    items_hidden = 0
-#    uw_terms = answer["uw_terms"]
-
-    # Collect valid personal details and their placeholders.
-#    replacements = []
-
-#    for key in PLACEHOLDERS:
-#        for item in answer[key]:
-#            if should_hide(item, key, text, uw_terms):
-#                replacements.append((item, PLACEHOLDERS[key]))
-
-    # Replace longer items first to avoid partial replacements.
-#    replacements.sort(key=lambda entry: len(entry[0]), reverse=True)
-
-#    for item, placeholder in replacements:
-#        if item in redacted_text:
-#            items_hidden += redacted_text.count(item)
-#            redacted_text = redacted_text.replace(item, placeholder)
-
-#    return {
-#        "redacted_text": redacted_text,
-#        "items_hidden": items_hidden
-#    }
-
-
-#def redact(text):
-    # TODO: write this function. The docstring at the top of this file is the contract.
-    # A plan that works well:
-    # 1. Ask the LLM to list what it finds, not to rewrite the text. Ask for JSON with one list for each
-    #    key of PLACEHOLDERS, plus a list of uw_terms (UW offices, websites and systems). Call
-    #    ollama.generate(model="llama3.2", prompt=prompt, format="json", options={"num_predict": 500}),
-    #    and read output.response with read_json. If a list is missing, ask again (up to 3 tries),
-    #    then raise ValueError.
-    # 2. Your code, not the LLM, replaces each listed item in the text with its PLACEHOLDERS value
-    #    and counts the items it hides. Skip an item that is not a personal detail: a word in NOT_NAMES,
-    #    a name that starts with a small letter, an email without an @, one letter, or a part of one of
-    #    the uw_terms (or a long phrase that has one in it).
-    #    A helper function such as should_hide(item, key, text, uw_terms) keeps this short.
-    # 3. Return {"redacted_text": ..., "items_hidden": ...}.
-    #raise NotImplementedError("redact is not written yet")
 
 
 if __name__ == "__main__":

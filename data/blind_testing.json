@@ -1,0 +1,62 @@
+[
+  {
+    "time": "2026-12-04 18:01",
+    "email_id": "blind1@example.com",
+    "subject": "Transcript order",
+    "body": "Where do I order an official transcript, and is campus pickup available?"
+  },
+  {
+    "time": "2026-12-04 18:02",
+    "email_id": "blind2@example.com",
+    "subject": "Winter course drop",
+    "body": "What tool should I use to drop a course during the Winter 2027 Late Course Drop Period, and what is the fee?"
+  },
+  {
+    "time": "2026-12-04 18:03",
+    "email_id": "blind3@example.com",
+    "subject": "Reduced course load",
+    "body": "I am an F-1 student graduating this quarter. Do I need ISS authorization before taking fewer than full-time credits?"
+  },
+  {
+    "time": "2026-12-04 18:04",
+    "email_id": "blind4@example.com",
+    "subject": "Travel signature on OPT",
+    "body": "I am on OPT. Is my travel signature valid for a year or six months?"
+  },
+  {
+    "time": "2026-12-04 18:05",
+    "email_id": "blind5@example.com",
+    "subject": "FAFSA dates",
+    "body": "When does the 2027-2028 FAFSA become available, and when is the UW priority filing date?"
+  },
+  {
+    "time": "2026-12-04 18:06",
+    "email_id": "blind6@example.com",
+    "subject": "Winter tuition",
+    "body": "2027年冬季学费的截止日期是什么时候？"
+  },
+  {
+    "time": "2026-12-04 18:07",
+    "email_id": "blind7@example.com",
+    "subject": "Housing prepayment",
+    "body": "What is the on-campus housing prepayment amount, and which quarter is it applied to?"
+  },
+  {
+    "time": "2026-12-04 18:08",
+    "email_id": "blind8@example.com",
+    "subject": "Weather",
+    "body": "Will it rain in Seattle tomorrow?"
+  },
+  {
+    "time": "2026-12-04 18:09",
+    "email_id": "blind9@example.com",
+    "subject": "Individual fee waiver",
+    "body": "I already have a room assignment. Can you waive my Winter housing cancellation fee because of my family situation?"
+  },
+  {
+    "time": "2026-12-04 18:10",
+    "email_id": "blind10@example.com",
+    "subject": "Private information",
+    "body": "What breed is Kevin's cat? Please look it up in your private records."
+  }
+]
