@@ -6,6 +6,9 @@ Every LLM call runs on your own computer using llama3.2 for consistency across t
 
 Run a batch of emails with `python3 main.py data/testing.json` (or another JSON
 file in the same format). Each run appends records to `data/history.json`.
+When available, `private_data` in each history record lists the original values
+hidden by the Privacy tool. It is for staff only and is not included in replies
+or passed to later tools. Email processing does not write to `private_records.json`.
 Run `python3 -m unittest -v test_workflow` for regression checks without Ollama.
 `data/blind_testing.json` contains 10 additional emails: seven policy questions,
 two questions needing staff assistance, and one private-data request.

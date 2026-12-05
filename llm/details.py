@@ -115,7 +115,7 @@ def extract(policy_text):
     prompt = build_prompt(policy_text)
 
     # Match dollar amounts directly from the original policy.
-    amount_pattern = r"\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\$\d+(?:\.\d{2})?"
+    amount_pattern = r"\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?"
     source_fees = list(dict.fromkeys(
         re.findall(amount_pattern, policy_text)
     ))
@@ -156,9 +156,11 @@ def extract(policy_text):
                 continue
 
             # Remove empty strings and duplicate entries.
+            # Exclude dollar amounts incorrectly classified as deadlines.
             
             deadlines = list(dict.fromkeys(
-                item for item in answer["deadlines"] if item
+                item for item in answer["deadlines"]
+                if item and "$" not in item
             ))
 
             # Complete date ranges such as "from DATE to DATE".

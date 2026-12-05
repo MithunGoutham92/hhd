@@ -10,8 +10,10 @@ Output (dict):
     redacted_text (str): the text with each item replaced by [NAME], [STUDENT_NUMBER], [PHONE] or [EMAIL].
                          Names of UW offices, websites and systems (such as MyUW) stay.
     items_hidden (int): how many items were hidden.
+    private_data (dict): original hidden values grouped by names, student_numbers, phones and emails.
     Sample: {"redacted_text": "I am [NAME], student number [STUDENT_NUMBER]. How do I reset my UW NetID password?",
-             "items_hidden": 2}
+             "items_hidden": 2,
+             "private_data": {"names": ["Sam Lee"], "student_numbers": ["2412345"], "phones": [], "emails": []}}
 
 Raises ValueError if the LLM's answer can't be used.
 Test it: python3 llm/privacy.py      Score it: python3 score.py privacy
@@ -235,25 +237,38 @@ def redact(text):
     items_hidden = 0
     uw_terms = answer["uw_terms"]
 
+    # Keep track of the original private information.
+    private_data = {
+        "names": [],
+        "student_numbers": [],
+        "phones": [],
+        "emails": []
+    }
+
     # Collect valid personal details and their placeholders.
     replacements = []
 
     for key in PLACEHOLDERS:
         for item in answer[key]:
             if should_hide(item, key, text, uw_terms):
-                replacements.append((item, PLACEHOLDERS[key]))
+                replacements.append((item, PLACEHOLDERS[key], key))
 
     # Replace longer items first to avoid partial replacements.
     replacements.sort(key=lambda entry: len(entry[0]), reverse=True)
 
-    for item, placeholder in replacements:
+    for item, placeholder, key in replacements:
         pattern = r"(?<!\w)" + re.escape(item) + r"(?!\w)"
         redacted_text, count = re.subn(pattern, placeholder, redacted_text)
         items_hidden += count
 
+        # Keep each original value once, and only if it was actually hidden.
+        if count > 0 and item not in private_data[key]:
+            private_data[key].append(item)
+
     return {
         "redacted_text": redacted_text,
-        "items_hidden": items_hidden
+        "items_hidden": items_hidden,
+        "private_data": private_data
     }
 
 

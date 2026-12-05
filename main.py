@@ -48,6 +48,7 @@ def handle_question(message):
         "language": english["language"], "office": "unknown",
         "decision": decision, "reply": "", "policy": None,
         "left_out": [], "staff_note": "",
+        "private_data": redacted["private_data"],
     }
     if decision == "refused":
         result["reply"] = (

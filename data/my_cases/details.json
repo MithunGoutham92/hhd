@@ -235,16 +235,15 @@
     "note": "Two dates with different roles; fictional practice policy"
   },
   {
-    "policy_text": "The scholarship deadline is February 28, 2027. A late submission fee of $35 applies starting March 1, 2027.",
-    "deadlines": [
-      "February 28, 2027",
-      "March 1, 2027"
-    ],
-    "fees": [
-      "$35"
-    ],
-    "note": "Deadline and late fee start; fictional practice policy"
-  },
+  "policy_text": "The scholarship deadline is February 28, 2027. A late submission fee of $35 applies starting March 1, 2027.",
+  "deadlines": [
+    "February 28, 2027"
+  ],
+  "fees": [
+    "$35"
+  ],
+  "note": "Exclude the late fee start date; fictional practice policy"
+},
   {
     "policy_text": "Students should upload the medical authorization form. A $75 charge applies if submitted after January 8, 2027.",
     "deadlines": [
