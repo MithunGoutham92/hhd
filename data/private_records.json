@@ -6,5 +6,97 @@
     "dob_month": "July",
     "owner": "Kevin",
     "owner_email": "kevin@example.com"
+  },
+  {
+    "id": "private_002",
+    "names": [],
+    "student_numbers": [],
+    "phones": [],
+    "emails": [
+      "nora.field@example.com"
+    ]
+  },
+  {
+    "id": "private_003",
+    "names": [],
+    "student_numbers": [],
+    "phones": [],
+    "emails": [
+      "mira.fenn@example.com"
+    ]
+  },
+  {
+    "id": "private_004",
+    "names": [
+      "Avery Calder"
+    ],
+    "student_numbers": [],
+    "phones": [],
+    "emails": []
+  },
+  {
+    "id": "private_005",
+    "names": [
+      "Clara Benton"
+    ],
+    "student_numbers": [],
+    "phones": [],
+    "emails": []
+  },
+  {
+    "id": "private_006",
+    "names": [],
+    "student_numbers": [
+      "2714305"
+    ],
+    "phones": [],
+    "emails": []
+  },
+  {
+    "id": "private_007",
+    "names": [],
+    "student_numbers": [],
+    "phones": [],
+    "emails": [
+      "rowan.vale@example.com"
+    ]
+  },
+  {
+    "id": "private_008",
+    "names": [
+      "Niko Arden"
+    ],
+    "student_numbers": [],
+    "phones": [],
+    "emails": []
+  },
+  {
+    "id": "private_009",
+    "names": [],
+    "student_numbers": [
+      "2714308"
+    ],
+    "phones": [],
+    "emails": []
+  },
+  {
+    "id": "private_010",
+    "names": [],
+    "student_numbers": [],
+    "phones": [
+      "(206) 555-0109"
+    ],
+    "emails": []
+  },
+  {
+    "id": "private_011",
+    "names": [
+      "Noor Bell"
+    ],
+    "student_numbers": [
+      "0714311"
+    ],
+    "phones": [],
+    "emails": []
   }
 ]
