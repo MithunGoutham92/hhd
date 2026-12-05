@@ -5,6 +5,7 @@ __pycache__/
 # Local regression checks (keep assignment inputs and history tracked).
 /test_workflow.py
 /test_fact_check.py
+/test_details.py
 /test_privacy.py
 /test_reply.py
 /test_request_safety.py

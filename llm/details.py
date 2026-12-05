@@ -29,6 +29,7 @@ else:
 
 
 KEYS = ["deadlines", "fees", "required_documents"]
+_CLAUSE_BREAK = r"(?<=[.!?])\s+|[;\n]|,(?!\s*\d)|\b(?:and|but|while|whereas)\b"
 
 
 
@@ -111,6 +112,54 @@ Output:</query>"""
     return prompt
 
 
+def _only_late_fee_start(value, policy_text):
+    """Exclude a date only when every occurrence clearly starts a late fee.
+
+    A repeated date may also be a real deadline elsewhere. Check each occurrence
+    in its own clause, and keep ambiguous uses. In particular, a charge for work
+    submitted *after* a date defines a deadline, not merely a fee's start date.
+    """
+    occurrences = list(re.finditer(re.escape(value), policy_text))
+    if not occurrences:
+        return False
+    for occurrence in occurrences:
+        # A decimal point is not a sentence boundary; commas within dates and
+        # dollar amounts are not clause boundaries either.
+        clause = re.split(
+            _CLAUSE_BREAK,
+            policy_text[:occurrence.start()], flags=re.IGNORECASE,
+        )[-1]
+        late_fee = re.search(
+            r"\blate(?:[\s-]+(?:submission|payment))?[\s-]+(?:fees?|charges?|penalties)\b",
+            clause, re.IGNORECASE,
+        )
+        starts_here = re.search(
+            r"\b(?:starts?|starting|begins?|beginning|effective)(?:\s+(?:on|from))?\s*$"
+            r"|\b(?:applies|apply|added|assessed|charged|applied)\b.*\b(?:on|from)\s*$",
+            clause, re.IGNORECASE,
+        )
+        suffix = policy_text[occurrence.end():]
+        reference = re.match(
+            r"\s*,?\s*(?:(?:which|that|when|also)\b|and\s+is\b)",
+            suffix, re.IGNORECASE,
+        )
+        apposition = re.match(r"\s*,\s*the\b", suffix, re.IGNORECASE)
+        # A relative clause can give this same date a second role. Stop at the
+        # next independent clause so a later deadline does not rescue this one.
+        reference = reference or apposition
+        same_date_use = (re.split(_CLAUSE_BREAK, suffix[reference.end():],
+                                 flags=re.IGNORECASE)[0] if reference else "")
+        # ", the payment deadline" renames this date. A new statement such as
+        # ", the payment deadline is June 1, 2027" instead describes another date.
+        if apposition and re.search(r"\b(?:is|are|was|were|will|falls)\b|\d", same_date_use,
+                                    re.IGNORECASE):
+            same_date_use = ""
+        also_deadline = re.search(r"\b(?:deadline|due)\b", same_date_use, re.IGNORECASE)
+        if not late_fee or not starts_here or also_deadline:
+            return False
+    return True
+
+
 def extract(policy_text):
     prompt = build_prompt(policy_text)
 
@@ -191,6 +240,9 @@ def extract(policy_text):
             # Every deadline must appear in the policy.
             if any(item not in policy_text for item in deadlines):
                 continue
+
+            deadlines = [item for item in deadlines
+                         if not _only_late_fee_start(item, policy_text)]
 
             # Keep only explicit dollar amounts from the policy.
             fees = list(dict.fromkeys(
